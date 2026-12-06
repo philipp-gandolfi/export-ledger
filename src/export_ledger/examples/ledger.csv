@@ -1,0 +1,5 @@
+area,area_type,year,value_usd_millions,coverage,attribution,vintage,price_basis,includes_reexports,source,model
+United States,nation,2025,2191920,goods,residency (balance of payments),BEA 2026-06-09,nominal,true,"U.S. Census Bureau and BEA, U.S. International Trade in Goods and Services, Annual Revision, June 9, 2026, Exhibit 1",false
+United States,nation,2025,1237893,services,residency (balance of payments),BEA 2026-06-09,nominal,false,"U.S. Census Bureau and BEA, U.S. International Trade in Goods and Services, Annual Revision, June 9, 2026, Exhibit 1",false
+Metro A,metro,2024,50000,goods,exporter address,MODEL release 1,nominal,true,invented,true
+Metro A,metro,2025,52000,goods,exporter address,MODEL release 2,nominal,true,invented,true
