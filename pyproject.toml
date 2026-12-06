@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "export-ledger"
 version = "0.1.0"
-description = "US export data for metro areas with the caveats built in: gross exports are not value added, and the exporter's address is not the place of production."
+description = "Census goods-export figures for Chicago, Houston, Dallas, Los Angeles and San Francisco, each with what it is not: gross not value added, exporter address not plant, goods not services."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"

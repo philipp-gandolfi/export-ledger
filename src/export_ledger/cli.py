@@ -38,6 +38,7 @@ def main(argv: list[str] | None = None) -> int:
     with resources.as_file(resources.files("export_ledger").joinpath("examples/ledger.csv")) as p:
         recs = read(p)
     goods, services = recs[0], recs[1]
+    table = {r.year: r for r in recs if r.area.endswith("(metro table total)")}
     metros = [r for r in recs if r.area_type == "metro"]
     print(show(goods))
     print(show(services))
@@ -52,21 +53,23 @@ def main(argv: list[str] | None = None) -> int:
     for area, years in by_area.items():
         a, b = years[2024], years[2025]
         change = b.value_usd_millions / a.value_usd_millions - 1
-        s, _ = share(b, goods)
+        s, _ = share(b, table[2025])
         print(
             f"{area[:37]:<38}{a.value_usd_millions:>9,.0f}{b.value_usd_millions:>9,.0f}"
             f"{change:>8.1%}{s:>12.2%}"
         )
-    first = metros[1]
+    print(f"Share: of the table's own 2025 total, ${table[2025].value_usd_millions:,.0f} million.")
     print("Every metro figure:")
-    for note in notes_for(first):
+    for note in notes_for(metros[1]):
         print(f"   {note.code} {note.message}")
-    _, issues = share(first, goods)
-    print("Every share of the national total:")
-    for i in issues:
-        print(f"   {i.code} {i.message}")
     print("Every change from 2024 to 2025:")
     for i in compare(metros[0], metros[1]):
+        print(f"   {i.code} {i.message}")
+    print(
+        f"The table total (${table[2025].value_usd_millions:,.0f} million) is not the "
+        f"national goods figure (${goods.value_usd_millions:,.0f} million):"
+    )
+    for i in compare(table[2025], goods):
         print(f"   {i.code} {i.message}")
     return 0
 
