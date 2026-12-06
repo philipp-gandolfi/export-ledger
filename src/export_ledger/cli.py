@@ -6,7 +6,7 @@ import argparse
 from importlib import resources
 from pathlib import Path
 
-from export_ledger import __version__
+from export_ledger import __version__, census_metro
 from export_ledger.ledger import Record, compare, notes_for, read, share
 
 
@@ -24,7 +24,13 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("demo", help="annotate the bundled records")
     n = sub.add_parser("notes", help="annotate every record in your CSV")
     n.add_argument("path", type=Path)
+    fm = sub.add_parser("fetch-metros", help="download the Census metro export table (needs pypdf)")
+    fm.add_argument("--quarter", required=True, help="e.g. q42025")
+    fm.add_argument("--destination", type=Path, default=Path("fetched"))
     args = parser.parse_args(argv)
+    if args.command == "fetch-metros":
+        census_metro.fetch(args.quarter, args.destination)
+        return 0
     if args.command == "notes":
         for rec in read(args.path):
             print(show(rec))
