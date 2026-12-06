@@ -59,8 +59,8 @@ def main(argv: list[str] | None = None) -> int:
         )
     first = metros[1]
     print("Every metro figure:")
-    for n in notes_for(first):
-        print(f"   {n.code} {n.message}")
+    for note in notes_for(first):
+        print(f"   {note.code} {note.message}")
     _, issues = share(first, goods)
     print("Every share of the national total:")
     for i in issues:
