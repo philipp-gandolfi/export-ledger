@@ -25,8 +25,9 @@ METROS = {
     "Dallas": "Dallas-Fort Worth-Arlington",
     "Los Angeles": "Los Angeles-Long Beach-Anaheim",
     "San Francisco": "San Francisco-Oakland-Fremont",
+    "Table total": "Total Exports",  # all metro and non-metro exports in the table
 }
-HEADER = re.compile(r"\d{4} (?:Q\d|Annual)")
+HEADER = re.compile(r"\d{4} (?:Q\d|Annual|YTD)")
 RELEASE = re.compile(r"U\.S\. Exports by Metropolitan Area,\s+([A-Z][a-z]+ \d{1,2}, \d{4})")
 
 

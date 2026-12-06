@@ -21,7 +21,7 @@ class Record:
     attribution: str  # e.g. "exporter address", "origin of movement", "residency"
     vintage: str  # release or revision, e.g. "BEA 2026-06-09"
     price_basis: str
-    includes_reexports: bool
+    includes_reexports: bool | None  # None: the source does not say
     source: str
     model: bool  # True for invented example data
 
@@ -45,7 +45,9 @@ def read(path: Path) -> list[Record]:
                 attribution=r["attribution"].strip(),
                 vintage=r["vintage"].strip(),
                 price_basis=r["price_basis"].strip(),
-                includes_reexports=r["includes_reexports"].strip().lower() == "true",
+                includes_reexports={"true": True, "false": False}.get(
+                    r["includes_reexports"].strip().lower()
+                ),
                 source=r["source"].strip(),
                 model=r.get("model", "").strip().lower() == "true",
             )
@@ -69,7 +71,9 @@ def notes_for(rec: Record) -> list[Note]:
         )
     if rec.coverage == "goods":
         notes.append(Note("EL-02", "Goods only: services exports are not in this figure."))
-    if rec.includes_reexports:
+    if rec.includes_reexports is None:
+        notes.append(Note("EL-05", "The source does not say whether re-exports are included."))
+    elif rec.includes_reexports:
         notes.append(
             Note("EL-05", "Includes re-exports of foreign goods, which were not produced here.")
         )
@@ -87,7 +91,11 @@ def compare(a: Record, b: Record) -> list[Note]:
         out.append(Note("EL-03", f"Different attribution ({a.attribution} vs {b.attribution})."))
     if a.year != b.year and "nominal" in {a.price_basis, b.price_basis}:
         out.append(Note("EL-04", "Years compared in nominal dollars: price changes are included."))
-    if a.includes_reexports != b.includes_reexports:
+    if a.includes_reexports is None and b.includes_reexports is None:
+        out.append(Note("EL-05", "Unknown for both figures whether re-exports are included."))
+    elif None in (a.includes_reexports, b.includes_reexports):
+        out.append(Note("EL-05", "Unknown for one figure whether re-exports are included."))
+    elif a.includes_reexports != b.includes_reexports:
         out.append(Note("EL-05", "One figure includes re-exports and the other does not."))
     return out
 

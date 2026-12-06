@@ -33,19 +33,27 @@ United States, 2025, goods: $2,191,920 million
    EL-05 Includes re-exports of foreign goods, which were not produced here.
 United States, 2025, services: $1,237,893 million
    EL-00 A gross export value: not domestic value added, profit or wages.
-Services share of 2025 exports: 36.1%
+Services share of 2025 U.S. exports: 36.1%
 
-Metro A (MODEL), 2025, goods: $52,000 million
+Goods exports by metro area, millions of dollars (Census, release of March 12, 2026):
+Metro area                                 2024     2025  Change  Share 2025
+Chicago-Naperville-Elgin, IL-IN          56,663   56,424   -0.4%       2.57%
+Houston-Pasadena-The Woodlands, TX      180,958  177,336   -2.0%       8.09%
+Dallas-Fort Worth-Arlington, TX          51,041   53,557    4.9%       2.44%
+Los Angeles-Long Beach-Anaheim, CA       58,906   62,566    6.2%       2.85%
+San Francisco-Oakland-Fremont, CA        23,832   27,853   16.9%       1.27%
+Every metro figure:
    EL-00 A gross export value: not domestic value added, profit or wages.
    EL-03 Assigned by the exporter's address, which need not be where the goods were made.
    EL-02 Goods only: services exports are not in this figure.
-   EL-05 Includes re-exports of foreign goods, which were not produced here.
-Metro A (MODEL) as a share of U.S. goods exports: 2.37%
-   EL-01 Different releases (MODEL release 2 vs BEA 2026-06-09).
-   EL-03 Different attribution (exporter address vs residency (balance of payments)).
-Metro A (MODEL) growth 2024 to 2025: 4.0%
-   EL-01 Different releases (MODEL release 1 vs MODEL release 2).
+   EL-05 The source does not say whether re-exports are included.
+Every share of the national total:
+   EL-01 Different releases (Census metro release 2026-03-12 vs BEA 2026-06-09).
+   EL-03 Different attribution (exporter address (USPPI; OM-ZIP series) vs residency (balance of payments)).
+   EL-05 Unknown for one figure whether re-exports are included.
+Every change from 2024 to 2025:
    EL-04 Years compared in nominal dollars: price changes are included.
+   EL-05 Unknown for both figures whether re-exports are included.
 ```
 
 ## The problem
