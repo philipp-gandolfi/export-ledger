@@ -48,6 +48,10 @@ strict = true
 mypy_path = "src"
 packages = ["export_ledger"]
 
+[[tool.mypy.overrides]]
+module = ["pypdf", "pypdf.*"]
+ignore_missing_imports = true
+
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
